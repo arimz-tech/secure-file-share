@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h2>{{ "Log in" if mode == "login" else "Create account" }}</h2>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Email <input type="email" name="email" required></label>
+<label>Password <input type="password" name="password" required></label>
+<button>{{ "Log in" if mode == "login" else "Create account" }}</button></form>
+<p>{% if mode == "login" %}<a href="{{ url_for('register') }}">Create account</a>{% else %}<a href="{{ url_for('login') }}">Log in</a>{% endif %}</p>
+{% endblock %}

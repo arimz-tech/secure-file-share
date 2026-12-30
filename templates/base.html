@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secure File Share</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<body><h1>Secure File Share</h1>
+{% for m in get_flashed_messages() %}<p class="note">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}

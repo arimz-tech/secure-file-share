@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+{% set token %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endset %}
+<form method="post" action="/logout">{{ token }}<span>{{ current_user.email }}</span> <button>Log out</button></form>
+<form method="post" action="/upload" enctype="multipart/form-data">{{ token }}
+<label>File (png, jpg, pdf, txt, up to 5 MB) <input type="file" name="file" required></label><button>Upload</button></form>
+<h2>My files</h2>
+{% for f in mine %}<section><a href="/download/{{ f.id }}">{{ f.original_name }}</a>
+<small>{% if f.shared %}Shared with {{ f.shared }}{% else %}Only you{% endif %}</small>
+<form method="post" action="/share/{{ f.id }}">{{ token }}<input type="email" name="email" placeholder="Email to share with" required><button>Share</button></form>
+<form method="post" action="/delete/{{ f.id }}">{{ token }}<button class="danger">Delete</button></form></section>
+{% else %}<p>No files yet. Upload one above.</p>{% endfor %}
+<h2>Shared with me</h2>
+{% for f in others %}<section><a href="/download/{{ f.id }}">{{ f.original_name }}</a> <small>From {{ f.owner }}</small></section>
+{% else %}<p>Nothing has been shared with you.</p>{% endfor %}
+{% endblock %}

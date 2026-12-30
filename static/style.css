@@ -1,0 +1,10 @@
+body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:2rem auto;padding:0 1rem;background:#eef3f2;color:#132f38}
+h1{border-bottom:4px solid #0b6b6b}
+label{display:block;margin:.5rem 0}
+input,button{font:inherit;padding:.35rem .6rem;border:1px solid #7a949a;border-radius:4px}
+button{background:#0b6b6b;color:#fff;border-color:#0b6b6b}
+.danger{background:#fff;color:#a1262d;border-color:#a1262d}
+section{background:#fff;border-left:4px solid #0b6b6b;padding:.75rem 1rem;margin:.75rem 0;overflow-wrap:anywhere}
+section form{display:inline-block;margin:.5rem .5rem 0 0}
+small{display:block;color:#51686e}
+.note{background:#fff3c4;padding:.5rem 1rem}
