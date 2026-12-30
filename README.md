@@ -34,4 +34,9 @@ Built with Flask-Login, Flask-WTF (CSRF) and Flask-Limiter.
 - Delete `instance/` if you change the database layout.
 
 ## What I learned
-_Write this in your own words._
+- Access control must be checked on the server for every request. Changing a file ID should never give access to someone else's file.
+- Logging out in the browser is not enough if a copied cookie still works, so the server must be able to cancel old sessions.
+- Uploads need limits on file type, size, image dimensions and number of files.
+- Small details can leak information, such as a message saying an email is already registered.
+- A passing test on one system can fail on another: an unclosed database broke the tests on Windows but not on Linux.
+- Scanners like OWASP ZAP help, but they miss things. The missing upload limit was not reported as an alert.
