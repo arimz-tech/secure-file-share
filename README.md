@@ -9,7 +9,7 @@ flowchart LR
   Q -- no --> R[404]
 ```
 
-![My files](screenshotsimage_2026-12-31_01-35-49.png/my-files.png)
+![My files](image_2026-12-31_01-35-49.png/my-files.png)
 
 ## Setup
 Quick start: double-click `run.bat` (Windows) or run `sh run.sh` (macOS, Linux). Or by hand:
